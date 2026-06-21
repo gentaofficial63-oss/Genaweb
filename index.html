@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Eternal Journey ❤️ Sayang</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght=0,400..700;1,400..700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #fff0f2 0%, #fbc2eb 100%);
+            color: #4a3740;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Navigasi Atas Premium */
+        .nav-header {
+            width: 100%;
+            padding: 20px 40px;
+            text-align: left;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #881337;
+            background: rgba(255, 240, 242, 0.6);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(136, 19, 55, 0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .music-control-btn {
+            background: #881337;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(136, 19, 55, 0.2);
+        }
+
+        .music-control-btn:hover {
+            background: #610c26;
+            transform: translateY(-2px);
+        }
+
+        /* Sistem Halaman / Slide */
+        .page {
+            display: none;
+            min-height: 100vh;
+            padding: 100px 20px 40px 20px;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+            position: relative;
+            pointer-events: none; 
+        }
+
+        .page.active {
+            display: flex !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            pointer-events: auto !important; 
+            z-index: 50;
+        }
+
+        /* HALAMAN 1: WELCOME SCREEN */
+        #page1 {
+            padding: 0;
+            background: linear-gradient(135deg, #ffb3c1, #fbc2eb);
+        }
+
+        .lock-btn {
+            background-color: white;
+            color: #881337;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(136, 19, 55, 0.25);
+            animation: pulse 1.8s infinite;
+            transition: 0.3s ease;
+            position: relative;
+            z-index: 999999 !important;
+            pointer-events: auto !important;
+        }
+
+        .lock-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* SURAT ELEGANT */
+        .love-letter {
+            max-width: 650px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 45px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(136, 19, 55, 0.06);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            border: 1px solid rgba(255, 179, 193, 0.4);
+            backdrop-filter: blur(5px);
+            text-align: center;
+        }
+
+        .love-letter h2 {
+            font-family: 'Playfair Display', serif;
+            color: #881337;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        /* HALAMAN 3: MASONRY GRID */
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.6rem;
+            color: #881337;
+            margin-bottom: 35px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 160px;
+            gap: 20px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .polaroid-card {
+            background: #ffffff;
+            padding: 12px 12px 18px 12px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(136, 19, 55, 0.08);
+            border: 1px solid rgba(255, 179, 193, 0.2);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .polaroid-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 35px rgba(136, 19, 55, 0.15);
+        }
+
+        .media-container {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #fdf2f4;
+        }
+
+        .media-container img, .media-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .polaroid-caption {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #610c26;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: 600;
+            font-style: italic;
+        }
+
+        .col-1-tall { grid-column: span 1; grid-row: span 2; }
+        .col-1-short { grid-column: span 1; grid-row: span 2; } 
+        .col-2-wide { grid-column: span 2; grid-row: span 2; }
+        .col-1-huge { grid-column: span 1; grid-row: span 3; }
+
+        /* TOMBOL NAVIGASI */
+        .btn-romantic {
+            font-family: 'Poppins', sans-serif;
+            background: white;
+            color: #881337;
+            border: 1px solid rgba(136, 19, 55, 0.2);
+            padding: 14px 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(136, 19, 55, 0.08);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 200 !important;
+            pointer-events: auto !important;
+        }
+
+        .btn-romantic:hover {
+            transform: scale(1.03);
+            background: #fff0f2;
+            box-shadow: 0 12px 30px rgba(136, 19, 55, 0.15);
+        }
+
+        /* Desain Box Hitung Mundur */
+        .countdown-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #881337;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 12px 35px;
+            border-radius: 30px;
+            box-shadow: 0 4px 15px rgba(136, 19, 55, 0.05);
+            border: 1px dashed rgba(136, 19, 55, 0.3);
+            text-align: center;
+        }
+
+        /* ANIMASI TEKS KEJUTAN UTAMA */
+        .giant-love-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            color: #be123c;
+            text-shadow: 0 4px 20px rgba(225, 29, 72, 0.4);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: none;
+            opacity: 0;
+            transform: scale(0.3);
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+        }
+
+        .giant-love-text.reveal {
+            display: block !important;
+            opacity: 1 !important;
+            transform: scale(1) !important;
+            animation: textPulse 1.5s infinite alternate ease-in-out;
+        }
+
+        .btn-pdf {
+            background: #881337;
+            color: white;
+            border: none;
+            text-decoration: none;
+            margin-top: 30px;
+            display: inline-block;
+        }
+
+        .btn-pdf:hover {
+            background: #610c26;
+        }
+
+        /* Elemen Buket */
+        .flower-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            margin-top: 15px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .custom-image-wrapper {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            border: 6px solid white;
+            box-shadow: 0 15px 35px rgba(136, 19, 55, 0.2);
+            overflow: hidden;
+            animation: floating 3.5s ease-in-out infinite;
+            position: relative;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .custom-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none; 
+        }
+
+        .flower-glow {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            background: radial-gradient(circle, rgba(255, 179, 193, 0.6) 0%, transparent 70%);
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse-glow 2s infinite alternate;
+            pointer-events: none; 
+        }
+
+        /* HALAMAN 5: VIDEO BOX */
+        .video-wrapper-premium {
+            width: 100%;
+            max-width: 680px;
+            background: white;
+            padding: 16px 16px 24px 16px;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px rgba(136, 19, 55, 0.1);
+            border: 1px solid rgba(255, 179, 193, 0.3);
+        }
+
+        .video-wrapper-premium video {
+            width: 100%;
+            border-radius: 16px;
+            display: block;
+        }
+
+        /* SOLUSI KUNCI MUTLAK: POINTER-EVENTS NONE AGAR TIDAK MENUTUPI JARI SAAT KLIK */
+        .heart {
+            position: fixed;
+            top: -50px; 
+            animation: fall linear forwards;
+            z-index: 99999 !important; 
+            pointer-events: none !important; /* Diwajibkan agar klik tembus ke elemen di bawahnya */
+            user-select: none;
+        }
+
+        footer {
+            padding: 20px;
+            color: #a38591;
+            font-size: 0.85rem;
+            width: 100%;
+            text-align: center;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -50px;
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 105vh;
+                transform: translateX(80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes textPulse {
+            0% { transform: scale(1); text-shadow: 0 4px 15px rgba(225, 29, 72, 0.4); }
+            100% { transform: scale(1.06); text-shadow: 0 4px 30px rgba(225, 29, 72, 0.8); }
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(1deg); }
+        }
+
+        @keyframes pulse-glow {
+            0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.5; }
+            100% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop><source src="music.mp3" type="audio/mpeg"></audio>
+    <audio id="music-end" loop><source src="musicbg.mp3" type="audio/mpeg"></audio>
+
+    <div id="top-nav" class="nav-header" style="display: none;">
+        <span>Our Love Story ❤️</span>
+        <button class="music-control-btn" id="music-toggle-btn" onclick="toggleMusikManual()">🎵 Putar Musik</button>
+    </div>
+
+    <div id="page1" class="page active">
+        <h2 style="color: white; margin-bottom: 30px; font-size: 2.2rem; font-family: 'Playfair Display', serif; text-align: center;">Ada sebuah pesan indah untukmu... 💌</h2>
+        <button class="lock-btn" onclick="bukaKunciMutlak()">Buka Pesan ❤️</button>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="love-letter">
+            <h2>Untuk Kamu, Sayang ✨</h2>
+            <p style="color: #a38591; font-size: 0.9rem; margin-bottom: 20px; font-style: italic;">Hari ini, esok, dan selamanya bersamamu.</p>
+            <p>Terima kasih telah menjadi bagian terindah dalam hidupku. Setiap tawa, pelukan hangat, dan rintangan yang kita lewati bersama membuatku sadar betapa beruntungnya aku memilikimu di sisiku.</p>
+            <p>Selamat hari jadi kita! Semoga cinta kita terus tumbuh mekar dan semakin kuat setiap harinya. Aku sayang kamu!</p>
+        </div>
+        <button class="btn-romantic" onclick="pindahHalaman(2, 3)">Lihat Momen Indah Kita 📸</button>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="page-title">Momen Indah Kita 📸</div>
+        <div class="masonry-grid">
+            
+            <div class="polaroid-card col-1-tall">
+                <div class="media-container"><img src="akukamu.jpg" alt="Momen 1"></div>
+                <div class="polaroid-caption">Aku Kamu dan si Ijo</div>
+            </div>
+            
+            <div class="polaroid-card col-1-huge">
+                <div class="media-container"><img src="fotobooth.jpg" alt="Momen 2"></div>
+                <div class="polaroid-caption">Momen Kecil</div>
+            </div>
+            
+            <div class="polaroid-card col-2-wide">
+                <div class="media-container">
+                    <video controls muted loop><source src="senyuman.mp4" type="video/mp4"></video>
+                </div>
+                <div class="polaroid-caption">Senyuman Sayang</div>
+            </div>
+            
+            <div class="polaroid-card col-1-short">
+                <div class="media-container"><img src="ketawa.jpg" alt="Momen 3"></div>
+                <div class="polaroid-caption">Tertawa Bersama</div>
+            </div>
+            
+            <div class="polaroid-card col-2-wide">
+                <div class="media-container">
+                    <video controls muted loop><source src="baru.mp4" type="video/mp4"></video>
+                </div>
+                <div class="polaroid-caption">Waktu Kita</div>
+            </div>
+            
+            <div class="polaroid-card col-1-short">
+                <div class="media-container"><img src="gena.jpg" alt="Momen 4"></div>
+                <div class="polaroid-caption">Petualangan Kita</div>
+            </div>
+
+        </div>
+        <button class="btn-romantic" onclick="pindahHalaman(3, 4)">Lanjutkan Kejutan 🌹</button>
+    </div>
+
+    <div id="page4" class="page">
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.4rem; color: #881337;">Buket Bunga untukmu 🌹</h2>
+        <p style="color: #6e5763; margin-top: 10px; max-width: 500px; text-align: center; font-size: 1.05rem;">
+            Dalam setiap kelopak bunga yang indah, aku menemukan alasan untuk terus jatuh cinta padamu.
+        </p>
+        
+        <div class="flower-container">
+            <div class="flower-glow"></div>
+            <div class="custom-image-wrapper">
+                <img src="fotobuket.jpg" alt="Buket Bunga Cantik">
+            </div>
+        </div>
+        
+        <div id="countdown-box" class="countdown-text">Bersiap... Kejutan dalam 5 detik ❤️</div>
+
+        <div id="love-surprise-text" class="giant-love-text">I LOVE YOU SAYANG ❤️</div>
+        
+        <button id="next-button-p4" class="btn-romantic" onclick="pindahHalaman(4, 5)">Tonton Video Spesial 🎬</button>
+    </div>
+
+    <div id="page5" class="page">
+        <div class="page-title" style="font-size: 2.4rem;">Video Spesial Kita 🎥</div>
+        <div class="video-wrapper-premium">
+            <video id="main-video" controls><source src="ggv.mp4" type="video/mp4"></video>
+            <div style="font-family: 'Playfair Display', serif; margin-top: 15px; font-size: 1.1rem; font-style: italic; color: #881337; text-align: center;">
+                Dibuat dengan segenap rasa cinta ❤️
+            </div>
+        </div>
+        <button class="btn-romantic" onclick="pindahHalaman(5, 6)">Pesan Terakhir ❤️</button>
+    </div>
+
+    <div id="page6" class="page">
+        <div class="love-letter">
+            <h2>Forever & Always ❤️</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 15px;">Terima kasih sudah meluangkan waktu untuk melihat perjalanan kecil kita di web ini sampai akhir.</p>
+            <p>Aku berharap, lembaran demi lembaran hari esok yang akan kita lewati selalu dipenuhi tawa dan kebahagiaan yang sama, menjajaki petualangan baru bersamamu.</p>
+            <p style="font-weight: 600; margin-top: 20px; color: #881337; font-size: 1.2rem;">I love you more than words can say.</p>
+        </div>
+        
+        <a href="surat untuk gena.pdf" target="_blank" class="btn-romantic btn-pdf">📄 Buka Surat Lengkap Kita (PDF)</a>
+        
+        <footer style="margin-top: 50px;">
+            <p>© All Our Memories — Forever & Always</p>
+        </footer>
+    </div>
+
+    <script>
+        let countdownTimer = null;
+        let heartRainInterval = null;
+        let globalHeartInterval = null;
+
+        function bukaKunciMutlak() {
+            const current = document.getElementById('page1');
+            const next = document.getElementById('page2');
+            const topNav = document.getElementById('top-nav');
+            const music = document.getElementById('bg-music');
+
+            if (topNav) topNav.style.display = 'flex';
+            
+            // Loop hujan santai standar di latar belakang biasa
+            globalHeartInterval = setInterval(createHeart, 400);
+
+            try {
+                if (music) {
+                    music.play().then(() => {
+                        document.getElementById('music-toggle-btn').innerText = "⏸ Jeda Musik";
+                    }).catch(e => { console.log("Autoplay diblokir."); });
+                }
+            } catch(e) {}
+
+            current.classList.remove('active');
+            next.classList.add('active');
+        }
+
+        function pindahHalaman(sekarang, tujuan) {
+            const current = document.getElementById('page' + sekarang);
+            const next = document.getElementById('page' + tujuan);
+            const music = document.getElementById('bg-music');
+            const musicEnd = document.getElementById('music-end');
+            const mainVideo = document.getElementById('main-video');
+
+            if (current && next) {
+                current.classList.remove('active');
+                next.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+
+            if (tujuan === 4) {
+                if (globalHeartInterval) clearInterval(globalHeartInterval);
+                setTimeout(mulaiHitungMundurOtomatis, 300);
+            } else {
+                if (countdownTimer) clearInterval(countdownTimer);
+                if (heartRainInterval) clearInterval(heartRainInterval);
+                if (tujuan !== 1 && !globalHeartInterval) {
+                    globalHeartInterval = setInterval(createHeart, 400);
+                }
+            }
+
+            try {
+                if (tujuan === 5 && music) {
+                    music.volume = 0.1; 
+                } else if (tujuan === 6) {
+                    if (mainVideo) mainVideo.pause(); 
+                    if (music) music.pause();                    
+                    if (musicEnd) {
+                        musicEnd.play().then(() => {
+                            document.getElementById('music-toggle-btn').innerText = "⏸ Jeda Musik";
+                        }).catch(e => {});
+                    }
+                } else {
+                    if (music) music.volume = 1.0;
+                }
+            } catch (e) {}
+        }
+
+        function mulaiHitungMundurOtomatis() {
+            let waktu = 5;
+            const box = document.getElementById('countdown-box');
+            const surpriseText = document.getElementById('love-surprise-text');
+            
+            box.style.display = 'block';
+            surpriseText.classList.remove('reveal');
+            box.innerText = `Bersiap... Kejutan dalam ${waktu} detik ❤️`;
+
+            if (countdownTimer) clearInterval(countdownTimer);
+
+            countdownTimer = setInterval(() => {
+                waktu--;
+                if (waktu > 0) {
+                    box.innerText = `Bersiap... Kejutan dalam ${waktu} detik ❤️`;
+                } else {
+                    clearInterval(countdownTimer);
+                    
+                    box.style.display = 'none';
+                    surpriseText.classList.add('reveal');
+                    
+                    // BADAI HUJAN LOVE SANGAT LEBAT (Sistem interval 35ms super rapat)
+                    heartRainInterval = setInterval(createHeart, 35); 
+                    
+                    // Efek badai love mengunci layar selama 3 detik penuh agar puas dilihat
+                    setTimeout(() => {
+                        clearInterval(heartRainInterval);
+                        
+                        // Aktifkan kembali hujan konfeti santai setelah badai reda
+                        globalHeartInterval = setInterval(createHeart, 400);
+
+                        // Geser pelan layar ke bawah menuju tombol video
+                        const targetButton = document.getElementById('next-button-p4');
+                        if (targetButton) {
+                            targetButton.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                    }, 3000);
+                }
+            }, 1000);
+        }
+
+        function toggleMusikManual() {
+            const music = document.getElementById('bg-music');
+            const musicEnd = document.getElementById('music-end');
+            const btn = document.getElementById('music-toggle-btn');
+            
+            let activeMusic = music;
+            if (document.getElementById('page6').classList.contains('active')) {
+                activeMusic = musicEnd;
+            }
+
+            if (activeMusic.paused) {
+                activeMusic.play();
+                btn.innerText = "⏸ Jeda Musik";
+            } else {
+                activeMusic.pause();
+                btn.innerText = "🎵 Putar Musik";
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            const icons = ['❤️', '🌸', '✨', '💕', '🌹', '💖', '💘'];
+            heart.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 2 + 2 + 's';
+            heart.style.fontSize = Math.random() * 22 + 16 + 'px';
+            
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
